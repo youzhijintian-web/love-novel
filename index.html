@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVEL GAME ENGINE - VTA DEMO</title>
+    <style>
+        /* 暗めのシアター風モダンデザインで「お粗末さ」を払拭 */
+        :root {
+            --bg-color: #0b0f19;
+            --text-color: #e4e6eb;
+            --box-bg: rgba(22, 28, 45, 0.85);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-color: #79c0ff;
+            --choice-bg: #1f293d;
+            --choice-hover: #2d3d5a;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ゲーム画面全体を覆うコンテナ（OBSで16:9で綺麗に抜ける設計） */
+        .game-container {
+            width: 100%;
+            max-width: 960px;
+            height: 540px;
+            position: relative;
+            background: linear-gradient(135deg, #111827 0%, #030712 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* 画面中央に表示される選択肢エリア */
+        .choices-container {
+            position: absolute;
+            top: 35%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .choice-btn {
+            background-color: var(--choice-bg);
+            color: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 14px 20px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .choice-btn:hover {
+            background-color: var(--choice-hover);
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        /* メッセージウィンドウ */
+        .text-window {
+            background-color: var(--box-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 25px;
+            min-height: 120px;
+            box-sizing: border-box;
+            backdrop-filter: blur(8px);
+            z-index: 5;
+            cursor: pointer;
+        }
+
+        .name-box {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .text-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <!-- 選択肢が動的に挿入されるエリア -->
+    <div class="choices-container" id="choicesBox"></div>
+
+    <!-- テキストウィンドウ（クリックで次へ進む） -->
+    <div class="text-window" id="textWindow">
+        <div class="name-box" id="nameBox">？？？</div>
+        <div class="text-content" id="textContent">画面をクリックしてゲームを開始してください。</div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
